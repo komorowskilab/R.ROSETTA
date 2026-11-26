@@ -37,10 +37,10 @@ rosetta <- function(dt,
                     fillNAmethod="meanMode",
                     remSpChars=FALSE)
 {
+  
 # set seed
 set.seed(seed)
 
-  
 if(reverse==TRUE){
   dt<-dt[, c(rev(seq_len(ncol(dt) - 1)), ncol(dt))]
   

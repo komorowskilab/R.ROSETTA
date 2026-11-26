@@ -2,6 +2,27 @@ recalculateRules <- function(dt, rules, discrete=FALSE, pAdjust=TRUE, pAdjustMet
 ##recalculate set of the rules
   rl2 <- strsplit(as.character(rules$features), ",", fixed = T)
   
+  missing_features<-setdiff(unlist(strsplit(as.character(rules$features), ",", fixed = T)),names(dt))
+  
+  if(length(missing_features)>1){
+    message('There are some missing features in your decision table')
+    cat(missing_features)
+    
+    rules__rows_2_remove<- c()
+    
+    for(i in 1: length(missing_features)){
+      indx<-grep(missing_features[i],rl2)
+      rules__rows_2_remove<-append(rules__rows_2_remove,indx)
+    }
+    
+    rules<- rules[-rules__rows_2_remove,]
+    rl2<-rl2[-rules__rows_2_remove]
+    message('Could not map for following rules')
+    cat(rules[rules__rows_2_remove,'features'])
+    
+  }
+  
+  
   if(discrete){
     cnd2 <- strsplit(as.character(rules$levels), ",", fixed = T)
   }else{
@@ -74,7 +95,6 @@ recalculateRules <- function(dt, rules, discrete=FALSE, pAdjust=TRUE, pAdjustMet
       outLst2[[j]] <- intersect(rownames(dt2),outLst[[j]])
     }
   }
-  
   objectsPerRuleLHS <- unlist(lapply(outLst, function(x) paste(x, collapse = ",")))
   objectsPerRuleRHS <- unlist(lapply(outLst2, function(x) paste(x, collapse = ",")))
   newSupportLHS <- unlist(lapply(outLst, function(x) length(x)))
@@ -151,3 +171,8 @@ recalculateRules <- function(dt, rules, discrete=FALSE, pAdjust=TRUE, pAdjustMet
   newDT2[i] <- lapply(newDT2[i], as.character)
   return(newDT2)
 }
+
+
+
+
+
