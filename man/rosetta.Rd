@@ -7,7 +7,7 @@ ROSETTA classifier.
 Performs a rule-based classification.
 }
 \usage{
-rosetta(dt, classifier = "StandardVoter", cvNum = 10, discrete = FALSE, discreteMethod = "EqualFrequency",
+rosetta(dt,reverse=TRUE ,classifier = "StandardVoter", cvNum = 10, discrete = FALSE, discreteMethod = "EqualFrequency",
 discreteParam = 3, discreteMask = TRUE, reducer = "Johnson", reducerDiscernibility = "Object",
 roc = FALSE, clroc = "autism", fallBack = TRUE, fallBackClass = "autism", maskFeatures = FALSE, maskFeaturesNames = c(),
 underSample = FALSE, underSampleNum = 0, underSampleSize = 0, ruleFiltration = FALSE, ruleFiltrSupport = c(1, 3),
@@ -21,6 +21,9 @@ fillNA = FALSE, fillNAmethod = "meanOrMode", remSpChars = FALSE)
 \arguments{
   \item{dt}{
 A data frame containing decision table. The last column is decision. 
+}
+  \item{reverse}{
+A boolean value that reverses the ordering of the conditional columns in the decision table. Default is TRUE
 }
   \item{classifier}{
 A character containing the classifier type: StandardVoter, ObjectTrackingVoter or NaiveBayesClassifier. Default is StandardVoter.
